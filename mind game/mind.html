@@ -1,0 +1,49 @@
+ <!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Mind Game</title>
+        <link rel="stylesheet" href="/style.css">
+    </head>
+
+    <body>
+        <main>
+            <h1>Mind Game</h1>
+            <p>Welcome to the Mind Game!</p>
+
+            <p>Level: {{ level }}</p>
+            <p>Score: {{ score }}</p>
+            <p>Attempts: {{ attempts }}</p>
+            <p>
+                Guess a number between
+                {{ secret_range[0] }} and {{ secret_range[1] }}
+            </p>
+
+            <img src="/img/img.jpeg" alt="Mind Game">
+
+            <form method="post">
+                <label for="guess">Enter your guess</label>
+
+                <input
+                    id="guess"
+                    name="guess"
+                    type="number"
+                    min="{{ secret_range[0] }}"
+                    max="{{ secret_range[1] }}"
+                    required
+                >
+
+                <button type="submit">Check guess</button>
+            </form>
+
+            {% if message %}
+                <p class="result" role="status">{{ message }}</p>
+            {% endif %}
+
+            <p>
+                <a href="/reset">Reset game</a>
+            </p>
+        </main>
+    </body>
+</html>
